@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://b4mgaedl48bss"]
+
+[ext_resource type="Script" uid="uid://pxjqd6l4dmfo" path="res://enemy.gd" id="1_7k104"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
+size = Vector3(11.9696, 20.7624, 31.1117)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qi2p4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7k104"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7k104"]
+bg_color = Color(0.98092, 0.230441, 0.233222, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 9
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7k104"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Enemy" type="CharacterBody3D"]
+script = ExtResource("1_7k104")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6856, -15.5505, -4.69415)
+shape = SubResource("BoxShape3D_4gyqm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -14.3347, 0)
+mesh = SubResource("CapsuleMesh_qi2p4")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -1.8275, -8.49223, -1.57184)
+shape = SubResource("SphereShape3D_7k104")
+debug_color = Color(0.768015, 0.281275, 0.861568, 0.42)
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(1060, 400)
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport"]
+offset_left = 171.0
+offset_top = 171.0
+offset_right = 1053.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 100
+theme_override_styles/background = SubResource("StyleBoxFlat_7k104")
+max_value = 600.0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2438, 0)
+texture = SubResource("ViewportTexture_7k104")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
