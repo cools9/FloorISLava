@@ -17,8 +17,12 @@ var is_sliding=false
 var sliding_timer=0
 var sliding_direction=Vector3.ZERO
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.pressed:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			
 func _ready() -> void:
-	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	$lava_noises.play()
 
 func _physics_process(delta: float) -> void:
@@ -83,6 +87,8 @@ func _physics_process(delta: float) -> void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_ESCAPE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event is InputEventMouseMotion:
 		rotation_y -= event.relative.x * sensitivity
 		rotation_x -= event.relative.y * sensitivity
@@ -135,5 +141,6 @@ func damage_enemy():
 		if health > 0 && has_not_been_freed==true:
 			enemy.queue_free()
 			has_not_been_freed=false
+			get_tree().change_scene_to_file("res://victory.tscn")
 		
 	

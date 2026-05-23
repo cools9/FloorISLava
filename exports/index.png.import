@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk2223lgd36fg"
-path="res://.godot/imported/FloorISLava.icon.png-0c7fe5709c8c5df9544fb1fddd85044e.ctex"
+uid="uid://c7mrcxo5t2nsp"
+path="res://.godot/imported/index.png-b259ab16718bc210c505332965363aff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/FloorISLava.icon.png"
-dest_files=["res://.godot/imported/FloorISLava.icon.png-0c7fe5709c8c5df9544fb1fddd85044e.ctex"]
+source_file="res://exports/index.png"
+dest_files=["res://.godot/imported/index.png-b259ab16718bc210c505332965363aff.ctex"]
 
 [params]
 

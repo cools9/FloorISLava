@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctxw8khcgcwdv"
-path="res://.godot/imported/FloorISLava.apple-touch-icon.png-f46f53042655e7b262944d7bfdb7d07f.ctex"
+uid="uid://bdxc2am0se76l"
+path="res://.godot/imported/Screenshot 2026-05-23 120900.png-91d922649918f4c19d0cccae3a1f1d2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/FloorISLava.apple-touch-icon.png"
-dest_files=["res://.godot/imported/FloorISLava.apple-touch-icon.png-f46f53042655e7b262944d7bfdb7d07f.ctex"]
+source_file="res://images/Screenshot 2026-05-23 120900.png"
+dest_files=["res://.godot/imported/Screenshot 2026-05-23 120900.png-91d922649918f4c19d0cccae3a1f1d2d.ctex"]
 
 [params]
 
