@@ -1,9 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://b4mgaedl48bss"]
+[gd_scene load_steps=8 format=3 uid="uid://b4mgaedl48bss"]
 
 [ext_resource type="Script" uid="uid://pxjqd6l4dmfo" path="res://enemy.gd" id="1_7k104"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
-size = Vector3(11.9696, 20.7624, 31.1117)
+size = Vector3(11.9696, 20.7624, 12.8229)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_qi2p4"]
 
@@ -20,11 +20,13 @@ shadow_size = 9
 [sub_resource type="ViewportTexture" id="ViewportTexture_7k104"]
 viewport_path = NodePath("SubViewport")
 
+[sub_resource type="BoxMesh" id="BoxMesh_7k104"]
+
 [node name="Enemy" type="CharacterBody3D"]
 script = ExtResource("1_7k104")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6856, -15.5505, -4.69415)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6856, -15.5505, -0.612317)
 shape = SubResource("BoxShape3D_4gyqm")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
@@ -54,5 +56,13 @@ max_value = 600.0
 [node name="Sprite3D" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2438, 0)
 texture = SubResource("ViewportTexture_7k104")
+
+[node name="arm1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-07, -1, 0, 10, -4.37114e-08, 0, 0, 0, 1, -5.35866, -14.285, 0)
+mesh = SubResource("BoxMesh_7k104")
+
+[node name="arm2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-07, -1, 0, 10, -4.37114e-08, 0, 0, 0, 1, 5.46445, -14.285, 0)
+mesh = SubResource("BoxMesh_7k104")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

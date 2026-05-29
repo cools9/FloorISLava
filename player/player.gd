@@ -44,9 +44,9 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
-	if Input.is_action_just_pressed("slide") and !is_sliding:
+	if Input.is_action_pressed("slide") and !is_sliding:
 		is_sliding=true
-		sliding_timer=2
+		sliding_timer=0.5
 		camera.position.y=0.5
 		sliding_direction=direction
 		#camera.position.y=1.09544
@@ -61,8 +61,8 @@ func _physics_process(delta: float) -> void:
 	
 	if is_sliding:
 		sliding_timer -= delta
-		velocity.x = sliding_direction.x * 40
-		velocity.z = sliding_direction.z * 40
+		velocity.x = sliding_direction.x * 30
+		velocity.z = sliding_direction.z * 30
 		if sliding_timer <= 0:
 			is_sliding = false
 			camera.position.y = 1.09544

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://4tmlyy7f7n5c"]
+[gd_scene load_steps=27 format=3 uid="uid://4tmlyy7f7n5c"]
 
 [ext_resource type="Texture2D" uid="uid://bu3s2k1eq6n0l" path="res://datadirectory/grassier.jpg" id="1_272bh"]
 [ext_resource type="PackedScene" uid="uid://yewbgn3lnd2v" path="res://player/player.tscn" id="1_ig7tw"]
@@ -8,20 +8,23 @@
 [ext_resource type="AudioStream" uid="uid://cbjyor6nfddk2" path="res://audio/lava_rising.mp3" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://b4mgaedl48bss" path="res://enemy.tscn" id="7_272bh"]
 
-[sub_resource type="Sky" id="Sky_7dm0k"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_272bh"]
+in_3d_space = true
+as_normal_map = true
 
-[sub_resource type="Environment" id="Environment_ig7tw"]
-background_mode = 2
-background_energy_multiplier = 2.9
-sky = SubResource("Sky_7dm0k")
-sky_rotation = Vector3(-0.0174533, 0, 0)
-ambient_light_source = 3
-ambient_light_color = Color(0.714594, 0.733202, 0.967603, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5vw27"]
+panorama = SubResource("NoiseTexture2D_272bh")
+
+[sub_resource type="Sky" id="Sky_kek77"]
+sky_material = SubResource("PanoramaSkyMaterial_5vw27")
+
+[sub_resource type="Environment" id="Environment_4c57u"]
+sky = SubResource("Sky_kek77")
+reflected_light_source = 2
+ssr_enabled = true
 ssao_enabled = true
+ssil_enabled = true
 sdfgi_enabled = true
-glow_enabled = true
-fog_enabled = true
-volumetric_fog_enabled = true
 
 [sub_resource type="Gradient" id="Gradient_ig7tw"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -124,7 +127,7 @@ data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0
 [node name="Node3D" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_ig7tw")
+environment = SubResource("Environment_4c57u")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5826, 24.8475, -2.68929)

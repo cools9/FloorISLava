@@ -85,7 +85,6 @@ func sense_player():
 		else:
 			if distance < 33:
 				is_attacking=true
-				await get_tree().create_timer(1.0).timeout
 				slam_attack()
 				print("SUCK")
 				is_attacking=false
@@ -103,7 +102,14 @@ func damage():
 		
 	
 func slam_attack():
-	player.global_position.y += 60
-
+	
+	$arm1.rotation_degrees.x = -90
+	$arm2.rotation_degrees.x = -90
+	velocity.y+= 10
+	await get_tree().create_timer(0.5).timeout
+	$arm1.rotation_degrees.x = 0
+	$arm2.rotation_degrees.x = 0
+	player.velocity.y += 30
+	
 func update_progress_bar():
 	$SubViewport/ProgressBar.value=enemy_health
