@@ -13,6 +13,8 @@ After crossing the bridge:
 * defeat the boss
 * survive the lava
 
+Be careful: the boss has a slam attack that launches players into the air.
+
 # Controls
 
 * WASD — Move
