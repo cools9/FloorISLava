@@ -1,0 +1,69 @@
+[gd_scene load_steps=2 format=3 uid="uid://q38kqlwfsul3"]
+
+[ext_resource type="Script" uid="uid://6nf5fsqoyxi2" path="res://intro.gd" id="1_s2ta7"]
+
+[node name="Intro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s2ta7")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 22.0
+offset_right = 738.0
+offset_bottom = 233.0
+theme_override_font_sizes/font_size = 50
+text = "Floor Is lava"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 50.0
+offset_right = 1977.0
+offset_bottom = 645.0
+text = "🌋 THE FLOOR IS LAVA: BOSS SHOWDOWN 🌋
+The ground is literal magma, and a massive boss is waiting to take you down.
+ Do you have what it takes to survive the heat and claim victory?
+
+🎯 Your Objective
+Escape the rising lava, cross the danger zone, and eliminate the Boss before it eliminates you.
+
+🎮 How to Play
+Survive the Island: You spawn on a safe island, but you can't stay there forever. Move fast!
+
+Cross the Bridge: High-tail it across the narrow bridge. Watch your footing—one slip and you're toast.
+
+Climb the Ramp: Scale the ramp to reach the final arena.
+
+Defeat the Boss: Face off against the boss in a final battle to the death.
+
+⚔️ Combat & Boss Intel
+Basic Attack: Left-Click to swing your weapon and damage the boss.
+
+⚠️ WARNING - Slam Attack: The boss has a devastating ground slam. 
+If you see the boss jump, it is already too late. 
+The resulting shockwave will launch you high into the air and straight into the lava below. 
+Maintain your distance when he prepares to leap!
+
+Tips:
+1) dont touch lava
+2) move fast
+3) watch demo(will help)"
+autowrap_mode = 3
+justification_flags = 235
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 890.0
+offset_top = 544.0
+offset_right = 1080.0
+offset_bottom = 614.0
+text = "START"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

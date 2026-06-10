@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://b4mgaedl48bss"]
+[gd_scene load_steps=9 format=3 uid="uid://b4mgaedl48bss"]
 
 [ext_resource type="Script" uid="uid://pxjqd6l4dmfo" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="AudioStream" uid="uid://cd6hlnww414jy" path="res://audio/freesound_community-big-punch-with-whoosh-103638.mp3" id="2_4gyqm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
 size = Vector3(11.9696, 20.7624, 12.8229)
@@ -64,5 +65,9 @@ mesh = SubResource("BoxMesh_7k104")
 [node name="arm2" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.37114e-07, -1, 0, 10, -4.37114e-08, 0, 0, 0, 1, 5.46445, -14.285, 0)
 mesh = SubResource("BoxMesh_7k104")
+
+[node name="slam" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_4gyqm")
+max_distance = 4096.0
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

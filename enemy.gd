@@ -106,6 +106,7 @@ func slam_attack():
 	$arm1.rotation_degrees.x = -90
 	$arm2.rotation_degrees.x = -90
 	velocity.y+= 10
+	$slam.play()
 	await get_tree().create_timer(0.5).timeout
 	$arm1.rotation_degrees.x = 0
 	$arm2.rotation_degrees.x = 0

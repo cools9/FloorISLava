@@ -1,7 +1,7 @@
 extends MeshInstance3D
 
 var rise_speed = 0.5
-var timer = 16.0
+var timer = 30
 
 var is_lava_rising = false
 

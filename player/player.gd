@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var enemy = get_node("../Enemy")
 @onready var lava = get_node("../lava2")
 @onready var lava_rumble = $lava_rumble
+@onready var lava_timer=$CanvasLayer/Label
 var health_timer=5
 var health=100
 const SPEED = 10
@@ -26,8 +27,17 @@ func _ready() -> void:
 	$lava_noises.play()
 
 func _physics_process(delta: float) -> void:
+	
+	if lava.timer > 0:
+		$CanvasLayer/Label.text=str(snapped(lava.timer, 0.1))
+	else:
+		$CanvasLayer/Label.text=str(0)
+	
 	update_health_bar()
 	#var overlapping = $Area3D.get_overlapping_bodies()
+	if health <= 0:
+		get_tree().change_scene_to_file("res://death_scene.tscn")
+		return
 
 	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -110,8 +120,9 @@ func check_what_im_standing_on():
 				var collider = collision.get_collider()
 				if collider.name != null:
 					if collider.name == "StaticBody3D":
-						global_position=Vector3(-0.59,6.04,-7.5695)
-						lava.reset()
+						health=0
+						#global_position=Vector3(-0.59,6.04,-7.5695)
+						#lava.reset()
 				
 				
 
@@ -122,6 +133,7 @@ func health_regen():
 		lava.reset()
 		health=100
 		global_position=Vector3(-0.59,6.04,-7.5695)
+		
 	
 
 func update_health_bar():
